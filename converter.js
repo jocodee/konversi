@@ -4,20 +4,17 @@
 
 const readline = require("readline");
 
-// Membuat input dan output terminal
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
 });
 
-// Fungsi untuk menerima input dari pengguna
 function tanya(pertanyaan) {
   return new Promise((resolve) => {
     rl.question(pertanyaan, resolve);
   });
 }
 
-// Menampilkan menu sistem bilangan
 function tampilkanMenu() {
   console.log("\n=== CONVERTER SISTEM BILANGAN ===");
   console.log("1. Desimal");
@@ -27,7 +24,6 @@ function tampilkanMenu() {
   console.log("5. Keluar");
 }
 
-// Fungsi untuk menentukan basis bilangan
 function pilihBasis(pilihan) {
   if (pilihan === "1") {
     return 10;
@@ -42,7 +38,6 @@ function pilihBasis(pilihan) {
   return null;
 }
 
-// Fungsi untuk memeriksa angka sesuai basis bilangan
 function validasiAngka(angka, basis) {
   if (basis === 2) {
     return /^[01]+$/.test(angka);
@@ -57,41 +52,31 @@ function validasiAngka(angka, basis) {
   return false;
 }
 
-// Fungsi untuk melakukan konversi bilangan
 function konversi(angka, basisAwal, basisTujuan) {
-  // Mengubah angka menjadi desimal
   let desimal = parseInt(angka, basisAwal);
 
-  // Memeriksa apakah angka masih aman diproses
   if (!Number.isSafeInteger(desimal)) {
     return null;
   }
 
-  // Mengubah desimal ke basis yang dipilih
   let hasil = desimal.toString(basisTujuan);
 
-  // Mengubah huruf menjadi kapital untuk heksadesimal
   return hasil.toUpperCase();
 }
 
-// Program utama
 async function main() {
   let ulang = true;
 
-  // Program berjalan sampai pengguna memilih keluar
   while (ulang) {
     tampilkanMenu();
 
-    // Meminta pilihan sistem bilangan asal
     let asal = await tanya("\nPilih sistem bilangan asal: ");
 
-    // Memeriksa apakah pengguna ingin keluar
     if (asal === "5") {
       console.log("\nTerima kasih telah menggunakan program saya!");
       break;
     }
 
-    // Memeriksa pilihan sistem bilangan asal
     let basisAwal = pilihBasis(asal);
 
     if (basisAwal === null) {
@@ -99,7 +84,6 @@ async function main() {
       continue;
     }
 
-    // Meminta pilihan sistem bilangan tujuan
     let tujuan = await tanya("Pilih sistem bilangan tujuan: ");
 
     let basisTujuan = pilihBasis(tujuan);
@@ -109,22 +93,17 @@ async function main() {
       continue;
     }
 
-    // Meminta angka yang akan dikonversi
     let angka = await tanya("Masukkan angka: ");
 
-    // Menghilangkan spasi di awal dan akhir input
     angka = angka.trim();
 
-    // Memeriksa apakah angka sesuai dengan basis asal
     if (!validasiAngka(angka, basisAwal)) {
       console.log("Angka tidak valid untuk basis tersebut!");
       continue;
     }
 
-    // Melakukan proses konversi
     let hasil = konversi(angka, basisAwal, basisTujuan);
 
-    // Memeriksa hasil konversi
     if (hasil === null) {
       console.log("Angka terlalu besar untuk diproses!");
     } else {
@@ -133,7 +112,6 @@ async function main() {
       console.log("Hasil      : " + hasil);
     }
 
-    // Menanyakan apakah pengguna ingin mengulang
     let jawaban = await tanya("\nKonversi lagi? (y/n): ");
 
     if (jawaban.toLowerCase() !== "y") {
@@ -142,9 +120,7 @@ async function main() {
     }
   }
 
-  // Menutup input terminal
   rl.close();
 }
 
-// Menjalankan program
 main();
